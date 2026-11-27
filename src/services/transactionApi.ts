@@ -6,17 +6,19 @@ export const transactionApi = createApi({
   baseQuery,
   endpoints: (builder) => ({
     buyRamp: builder.mutation({
-      query: (credentials) => ({
+      query: ({ token, ...credentials }) => ({
         url: "/stellar/deposit",
         method: "POST",
-        body: { ...credentials },
+        headers: { Authorization: `Bearer ${token}` },
+        body: credentials,
       }),
     }),
     sellRamp: builder.mutation({
-      query: (credentials) => ({
+      query: ({ token, ...credentials }) => ({
         url: "stellar/withdraw",
         method: "POST",
-        body: { ...credentials },
+        headers: { Authorization: `Bearer ${token}` },
+        body: credentials,
       }),
     }),
     customerKYC: builder.query({

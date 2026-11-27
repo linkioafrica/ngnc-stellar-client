@@ -175,6 +175,7 @@ export const RampSell_1 = () => {
               Hex: data.HexValue,
               wallet_address,
               amount: amount,
+              amountInNgn,
               refCode: refCode,
               account_name: accountName,
               account_number: accountNumber,
@@ -185,6 +186,7 @@ export const RampSell_1 = () => {
           });
         } else {
           await sellRamp({
+            token,
             transaction,
             transaction_id,
             asset_code,

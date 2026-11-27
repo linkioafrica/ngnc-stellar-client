@@ -49,11 +49,12 @@ export const SellKYC = () => {
 
     try {
       const { data } = await axios.get(
-        `${url}/stellar/customer-kyc?idType=${IDType}&idNumber=${idNumber}&email=${email}&address=${wallet_address}`
+        `${url}/stellar/customer-kyc?idType=${IDType}&idNumber=${idNumber}&email=${email}&address=${wallet_address}&domain=${location.state.domain}`
       );
       console.log(data.status);
       if (data.status === "success") {
         await sellRamp({
+          token: location.state.token,
           transaction: location.state.type,
           transaction_id: location.state.transaction_id,
           asset_code: location.state.asset_code,
@@ -64,6 +65,7 @@ export const SellKYC = () => {
           account_name: location.state.account_name,
           account_number: location.state.account_number,
           bank_name: location.state.bank_name,
+          domain: location.state.domain,
         }).unwrap();
         navigate("/stellar_withdraw_success", {
           state: {

@@ -76,6 +76,7 @@ export const RampBuy_2 = () => {
 
     try {
       const data = await buyRamp({
+        token: location.state.token,
         transaction: type,
         transaction_id,
         reference: refCode,
