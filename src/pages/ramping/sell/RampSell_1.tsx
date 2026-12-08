@@ -133,7 +133,7 @@ export const RampSell_1 = () => {
 
   const calculateFee = (amount: string) => {
     const amountInNgn = Number(amount);
-    if (amountInNgn >= 10000 && amountInNgn <= 5000000) {
+    if (amountInNgn >= 15000 && amountInNgn <= 5000000) {
       setFee(760);
       setAmountInNgn(amountInNgn - 760);
     }
